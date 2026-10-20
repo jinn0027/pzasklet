@@ -383,12 +383,14 @@ class NaturalLanguageSearchEngine:
                 raw_val = parsed_conds.get(slot.lower())
                 
                 if raw_val is not None:
-                    norm_raw = unicodedata.normalize('NFKC', str(raw_val))
+                    # 数値等が含まれても安全に文字列化して長さを取得・置換できるように修正
+                    str_raw_val = str(raw_val)
+                    norm_raw = unicodedata.normalize('NFKC', str_raw_val)
                     raw_lower = norm_raw.lower()
                     
                     idx = norm_masked_lower.find(raw_lower)
                     if idx != -1:
-                        masked_query = masked_query[:idx] + f"[{slot_upper}]" + masked_query[idx + len(raw_val):]
+                        masked_query = masked_query[:idx] + f"[{slot_upper}]" + masked_query[idx + len(str_raw_val):]
                         norm_masked_query = unicodedata.normalize('NFKC', str(masked_query))
                         norm_masked_lower = norm_masked_query.lower()
 
