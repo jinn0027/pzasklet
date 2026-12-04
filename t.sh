@@ -11,7 +11,8 @@ export TORCH_JIT_DISABLE=1
 export PYTORCH_JIT=0
 export VLLM_USE_TRITON=0
 export PZCLExecMode=1
-export PZCLHBMInterleave=24
+export PZCLCfgParamCache=1
+export PZCLHBMInterleave=20
 export PZCLVisibleDevices=0,1,2,3
 
 # 無効化フラグの解除
