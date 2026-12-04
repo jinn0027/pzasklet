@@ -18,4 +18,4 @@ export PZCLVisibleDevices=0,1,2,3
 # 無効化フラグの解除
 unset VLLM_PZ_DISABLE
 
-python system3.py
+python system4.py
